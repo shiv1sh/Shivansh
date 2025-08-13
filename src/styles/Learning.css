@@ -1,0 +1,137 @@
+.learning {
+  background-color: var(--color-neutral-100);
+}
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.learning-card {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp var(--transition-base) forwards;
+}
+
+.learning-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.learning-card.expanded {
+  grid-column: 1 / -1;
+}
+
+.learning-header {
+  padding: var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.learning-title {
+  margin: 0;
+  font-size: var(--font-size-medium);
+}
+
+.expand-icon {
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+
+.expand-icon span {
+  position: absolute;
+  background-color: white;
+  transition: all var(--transition-fast);
+}
+
+.expand-icon span:first-child {
+  width: 100%;
+  height: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.expand-icon span:last-child {
+  width: 2px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.learning-card.expanded .expand-icon span:last-child {
+  transform: translateX(-50%) rotate(90deg);
+}
+
+.learning-content {
+  padding: var(--space-3);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-base);
+}
+
+.learning-card.expanded .learning-content {
+  max-height: 1000px;
+}
+
+.learning-description {
+  margin-bottom: var(--space-3);
+  color: var(--color-neutral-700);
+}
+
+.learning-goals,
+.learning-resources {
+  margin-top: var(--space-3);
+}
+
+.learning-goals h4,
+.learning-resources h4 {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-2);
+  color: var(--color-neutral-800);
+}
+
+.learning-goals ul,
+.learning-resources ul {
+  padding-left: var(--space-4);
+}
+
+.learning-goals li,
+.learning-resources li {
+  margin-bottom: var(--space-1);
+  color: var(--color-neutral-700);
+}
+
+.learning-resources a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.learning-resources a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* Animate learning cards with staggered delay */
+.learning-card:nth-child(1) { animation-delay: 0.1s; }
+.learning-card:nth-child(2) { animation-delay: 0.2s; }
+.learning-card:nth-child(3) { animation-delay: 0.3s; }
+.learning-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Responsive styles */
+@media (max-width: 767px) {
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+}
